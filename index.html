@@ -1,0 +1,91 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
+      <h1>ToDo</h1>
+    </header>
+
+    <div class="main-layout">
+
+      <!-- 左側：ToDoリスト -->
+      <div class="todo-panel">
+
+        <form id="todo-form" class="todo-form">
+          <label for="todo-input">やること</label>
+
+          <div class="form-row">
+            <input id="todo-input" type="text" maxlength="100" required>
+            <button type="submit">追加</button>
+          </div>
+
+          <div class="date-row">
+            <label for="todo-due-date">締切日（任意）</label>
+            <input id="todo-due-date" type="date">
+          </div>
+        </form>
+
+        <section class="todo-section" aria-labelledby="todo-heading">
+          <div class="section-heading">
+            <h2 id="todo-heading">一覧</h2>
+          </div>
+
+          <ul id="todo-list" class="todo-list"></ul>
+
+          <p id="empty-message" class="empty-message">
+            ToDoはありません。
+          </p>
+        </section>
+
+      </div>
+
+      <!-- 右側：カレンダー -->
+      <aside class="calendar-panel" aria-labelledby="calendar-title">
+
+        <div class="calendar-toolbar">
+          <button id="prev-month" type="button" class="calendar-nav-button">
+            前月
+          </button>
+
+          <h2 id="calendar-title">カレンダー</h2>
+
+          <button id="next-month" type="button" class="calendar-nav-button">
+            次月
+          </button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <div>日</div>
+          <div>月</div>
+          <div>火</div>
+          <div>水</div>
+          <div>木</div>
+          <div>金</div>
+          <div>土</div>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid"></div>
+
+        <p class="calendar-note">
+          締切日が設定されたToDoが表示されます。
+        </p>
+
+      </aside>
+
+    </div>
+
+    <footer>データはこのブラウザに保存されます。</footer>
+
+  </main>
+</body>
+</html>
